@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({command}) => ({
     base: command === 'build' ? '/web-portofolio/' : '/',
     plugins: [react()],
-    server: { host: true, port: 5172 } 
+    server: { host: true, port: 5173 } 
 }));
