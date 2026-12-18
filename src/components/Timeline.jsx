@@ -1,4 +1,4 @@
-import {uselanguage} from '../i18n/LanguageContext';
+import {useLanguage} from '../i18n/LanguageContext';
 
 export default function Timeline({id, title, items}) {
   const { t } = useLanguage();
