@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "contact": "Contact",
+    "experience": "Experience",
+    "education": "Education",
+    "switchTo": "Switch to Indonesian" },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "role": "IoT Systems & Information Security Developer",
+    "tagline": "I build embedded systems, security tools, and web applications.",
+    "cta": "View Projects"
+  },
+  "projects": {
+    "title": "My Projects",
+    "viewSource": "View Source Code",
+    "items": {
+      "secupdf": {
+        "title": "SecuPDF",
+        "description": "A cross-platform command line tool that scrubs metadata and encrypts PDF files."
+      },
+      "helm-bms": {
+        "title": "Smart Infantry Helmet",
+        "description": "A helmet with sensors and encrypted wireless communication connected to a monitoring center."
+      }
+    }
+  },
+  "common": { "present" : "Present" },
+  "experience" : {
+    "title" : "Experience",
+    "items" : {
+      "exp-1" : {
+        "organization" : "IIMI Asia Pacific Pte. Ltd.",
+        "role" : "Data Entry verifier",
+        "description" : [
+          "Verified data entered into the system to ensure accuracy and consistency.",
+          "Collaborated with the team to identify and correct data errors."
+        ]
+      }
+    }
+  },
+  "education" : {
+    "title" : "Education",
+    "items" : {
+      "edu-1" : {
+        "degree" : "Bachelor of Computer Science"
+      }
+    }
+  },
+  "contact": { "title": "Contact", "text": "Open to job opportunities and project collaboration." }
+}

@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "projects": "Proyek",
+    "contact": "Kontak",
+    "experience": "Pengalaman",
+    "education": "Pendidikan",
+    "switchTo": "Ganti ke Bahasa Inggris"
+  },
+  "hero": {
+    "greeting": "Halo, saya",
+    "role": "Pengembang Sistem IoT & Keamanan Informasi",
+    "tagline": "Saya membangun sistem tertanam, alat keamanan, dan aplikasi web.",
+    "cta": "Lihat Proyek"
+  },
+  "projects": {
+    "title": "Proyek Saya",
+    "viewSource": "Lihat Kode Sumber",
+    "items": {
+      "secupdf": {
+        "title": "SecuPDF",
+        "description": "Alat baris perintah lintas platform untuk membersihkan metadata dan mengenkripsi berkas PDF."
+      },
+      "helm-bms": {
+        "title": "Helm Infanteri Pintar",
+        "description": "Helm dengan sensor dan komunikasi nirkabel terenkripsi yang terhubung ke pusat pemantauan."
+      }
+    }
+  },
+  "common": { "present" : "Sekarang" },
+  "experience" : {
+    "title" : "Pengalaman",
+    "items" : {
+      "exp-1" : {
+        "organization" : "IIMI Asia Pacific Pte. Ltd.",
+        "role" : "Data Entry verifier",
+        "description" : [
+          "Memverifikasi data yang dimasukkan ke dalam sistem untuk memastikan akurasi dan konsistensi.",
+          "Bekerja sama dengan tim untuk mengidentifikasi dan memperbaiki kesalahan data."
+        ]
+      }
+    }
+  },
+  "education" : {
+    "title" : "Pendidikan",
+    "items" : {
+      "edu-1": {
+        "degree" : "Sarjana Ilmu Komputer"
+      }
+    }
+  },
+  "contact": { "title": "Kontak", "text": "Terbuka untuk peluang kerja dan kolaborasi proyek." }
+}

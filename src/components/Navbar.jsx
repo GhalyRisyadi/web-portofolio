@@ -1,0 +1,18 @@
+import { useLanguage } from '../i18n/LanguageContext';
+
+export default function Navbar() {
+  const { lang, t, toggleLanguage } = useLanguage();
+
+  return (
+    <header className="navbar">
+      <strong>GR</strong>
+      <nav>
+        <a href="#projects">{t('nav.projects')}</a>
+        <a href="#experience">{t('nav.experience')}</a>
+        <a href="#education">{t('nav.education')}</a>
+        <a href="#contact">{t('nav.contact')}</a>
+        <button onClick={toggleLanguage} title={t('nav.switchTo')}>{lang.toUpperCase()}</button>
+      </nav>
+    </header>
+  );
+}
