@@ -5,7 +5,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <nav>
+      <nav className="nav-panel">
         <a href="#projects">{t('nav.projects')}</a>
         <a href="#experience">{t('nav.experience')}</a>
         <a href="#education">{t('nav.education')}</a>
