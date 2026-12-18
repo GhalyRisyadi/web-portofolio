@@ -17,7 +17,13 @@ export default function Projects() {
             <ul className="tags">
               {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
-            <a href={project.githubUrl} target="_blank" rel="noreferrer">{t('projects.viewSource')}</a>
+            <div className="links">
+              {project.links.map((link) => (
+                <a key={link.type} href={link.url} target="_blank" rel="noreferrer">
+                  {t(`projects.links.${link.type}`)}
+                </a>
+              ))}
+            </div>
           </article>
         ))}
       </div>

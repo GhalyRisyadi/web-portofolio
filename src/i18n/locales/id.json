@@ -14,7 +14,12 @@
   },
   "projects": {
     "title": "Proyek Saya",
-    "viewSource": "Lihat Kode Sumber",
+    "links": {
+      "github": "Lihat Kode Sumber",
+      "paper": "Baca Jurnal",
+      "demo": "Lihat Demo",
+      "scholar": "Lihat di Google Scholar"
+    },
     "items": {
       "secupdf": {
         "title": "SecuPDF",
@@ -34,8 +39,10 @@
         "organization" : "IIMI Asia Pacific Pte. Ltd.",
         "role" : "Data Entry verifier",
         "description" : [
-          "Memverifikasi data yang dimasukkan ke dalam sistem untuk memastikan akurasi dan konsistensi.",
-          "Bekerja sama dengan tim untuk mengidentifikasi dan memperbaiki kesalahan data."
+          "Mengidentifikasi, memverifikasi, dan memperbaiki kesalahan data untuk menjaga keakuratan dan integritas data.",
+          "Meninjau dan menganalisis dokumen properti di AS untuk mengekstrak dan mengklasifikasikan informasi penting, termasuk pihak-pihak yang terkait, jenis properti, dan nilai transaksi.",
+          "Memasukkan, memperbarui, dan mencocokkan data menggunakan perangkat lunak internal perusahaan untuk memastikan pemrosesan data yang akurat.",
+          "Mengelola dan mengatur dokumen administratif sesuai dengan standar dan prosedur perusahaan."
         ]
       }
     }

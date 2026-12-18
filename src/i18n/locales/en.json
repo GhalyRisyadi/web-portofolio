@@ -13,7 +13,12 @@
   },
   "projects": {
     "title": "My Projects",
-    "viewSource": "View Source Code",
+    "links": {
+      "github": "View Source Code",
+      "paper": "Read the Paper",
+      "demo": "Live Demo",
+      "scholar": "View on Google Scholar"
+    },
     "items": {
       "secupdf": {
         "title": "SecuPDF",
@@ -33,8 +38,10 @@
         "organization" : "IIMI Asia Pacific Pte. Ltd.",
         "role" : "Data Entry verifier",
         "description" : [
-          "Verified data entered into the system to ensure accuracy and consistency.",
-          "Collaborated with the team to identify and correct data errors."
+          "Identify, verify, and correct data errors to maintain data accuracy and integrity.",
+          "Review and analyze US property documents to extract and classify key information, including relevant parties, property types, and transaction amounts.",
+          "Enter, update, and cross-check data using internal company software to ensure accurate data processing.",
+          "Manage and organize administrative documents according to company standards and procedures."
         ]
       }
     }

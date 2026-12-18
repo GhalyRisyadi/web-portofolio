@@ -22,3 +22,4 @@ section { padding: 4rem 0; }
 .timeline-item ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .period { font-size: .85rem; color: #8b98a5; }
 .subheading { margin: 0; color: #8b98a5; }
+.links { display: flex; flex-wrap: wrap; gap: 1rem; }   
