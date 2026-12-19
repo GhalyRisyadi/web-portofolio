@@ -17,6 +17,7 @@ const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(detectLang);
+  const [switchCount, setSwitchCount] = useState(0);
 
   useEffect(() => {
     try { localStorage.setItem('porto_lang', lang); } catch { /* abaikan */ }
@@ -31,9 +32,12 @@ export function LanguageProvider({ children }) {
       }
       return found ?? key;
     };
-    const toggleLanguage = () => setLang((l) => (l === 'id' ? 'en' : 'id'));
-    return { lang, t, toggleLanguage };
-  }, [lang]);
+    const toggleLanguage = () => {
+      setLang((l) => (l === 'id' ? 'en' : 'id'));
+      setSwitchCount((c) => c + 1);
+    };
+    return { lang, t, toggleLanguage, switchCount };
+  }, [lang, switchCount]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

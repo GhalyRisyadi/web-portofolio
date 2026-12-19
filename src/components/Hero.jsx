@@ -1,15 +1,24 @@
-import { useLanguage } from '../i18n/LanguageContext';
+import foto from '../assets/images/hero2.webp';
 
 export default function Hero() {
-  const { t } = useLanguage();
-
   return (
     <section className="hero">
-      <p>{t('hero.greeting')}</p>
-      <h1>Ghaly Risyadi</h1>
-      <h2>{t('hero.role')}</h2>
-      <p>{t('hero.tagline')}</p>
-      <a className="button" href="#projects">{t('hero.cta')}</a>
+      <div className="hero-stage" style={{ '--photo': `url("${foto}")` }}>
+        {/* Lapisan 1: nama berisi penuh, paling belakang */}
+        <h1 className="hero-name hero-name--fill" aria-label="Ghaly Risyadi">
+          <span aria-hidden="true">Ghaly</span>
+          <span aria-hidden="true">Risyadi</span>
+        </h1>
+
+        {/* Lapisan 2: foto */}
+        <img className="hero-photo" src={foto} alt="Ghaly Risyadi" />
+
+        {/* Lapisan 3: nama hanya garis tepi, hanya terlihat di atas siluet foto */}
+        <div className="hero-name hero-name--outline" aria-hidden="true">
+          <span>Ghaly</span>
+          <span>Risyadi</span>
+        </div>
+      </div>
     </section>
   );
 }

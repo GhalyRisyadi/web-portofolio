@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import T from './T';
 
 export default function Navbar() {
   const { lang, t, toggleLanguage } = useLanguage();
