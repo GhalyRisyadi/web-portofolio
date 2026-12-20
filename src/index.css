@@ -118,8 +118,9 @@ html {
 /* ===== Bagian Hero ===== */
 .hero {text-align: center;}
 .hero-stage {
-    --photo-h: min(80vh, 80vw);   /* tinggi foto */
-    --outline: 1px;               /* tebal garis tepi huruf */
+    --u: min(1vw, 1.97vh);  /* ukuran huruf */ 
+    --photo-h: calc(var(--u) * 40.7);   /* tinggi foto */
+    --outline: max(1.5px, calc(var(--u) * .12));  /* tebal garis tepi huruf */
     display: grid;
     width: 100%;
     min-height: var(--photo-h);
@@ -129,23 +130,27 @@ html {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    margin: 0;
-    font-size: clamp(3.5rem, 13vw, 11rem);
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.02em;
+    justify-content: flex-start;          /* nama menempel di bagian atas foto */
+    margin: calc(var(--u) * -0.3) 0 0;    /* naikkan sedikit agar sejajar kepala */
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    font-size: calc(var(--u) * 14.2); /* ukuran huruf */
+    font-weight: 800; /* ketebalan huruf */
+    line-height: .85; /* jarak antar baris */
+    letter-spacing: .02em; /* jarak antar huruf */
     text-transform: uppercase;
+    white-space: nowrap;
 }
-.hero-name--fill { color: #e6edf3; }
+.hero-name--fill { color: #ffff; }
+
 .hero-name--outline {
     color: transparent;
-    -webkit-text-stroke: var(--outline) #e6edf3;
+    -webkit-text-stroke: var(--outline) #fff;
     pointer-events: none;
     /* Hanya tampil di area siluet foto (bagian foto yang tidak transparan) */
     -webkit-mask: var(--photo) center bottom / auto var(--photo-h) no-repeat;
     mask: var(--photo) center bottom / auto var(--photo-h) no-repeat;
 }
+.hero-name--outline span:first-child { visibility: hidden; }
 .hero-photo {
     align-self: end;
     justify-self: center;
@@ -155,7 +160,7 @@ html {
     pointer-events: none;
 }
 @media (max-width: 600px) {
-    .hero-stage { --photo-h: min(50vh, 70vw); }
+    .hero-stage { --photo-h: min(60vh, 110vw); }
 }
 @media (min-width: 601px) {
     .hero { justify-content: flex-end; padding-bottom: 0; }
@@ -232,20 +237,16 @@ html {
     clip-path: inset(50%);
     white-space: nowrap;
 }
-
 .t-word { display: inline-block; white-space: nowrap; }
-
 .t-char {
     display: inline-block;
     animation: char-in .5s cubic-bezier(.2, .7, .2, 1) both;
     animation-delay: calc(var(--i) * var(--step) * 1ms);
 }
-
 @keyframes char-in {
     from { opacity: 0; transform: translateY(.6em); }
     to   { opacity: 1; transform: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
     .t-char { animation: none; }
 }

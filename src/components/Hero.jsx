@@ -1,4 +1,4 @@
-import foto from '../assets/images/hero2.webp';
+import foto from '../assets/images/hero3.webp';
 
 export default function Hero() {
   return (
