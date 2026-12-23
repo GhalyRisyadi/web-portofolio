@@ -4,6 +4,8 @@
     "contact": "Kontak",
     "experience": "Pengalaman",
     "education": "Pendidikan",
+    "timeline": "Riwayat",
+    "certificate": "Sertifikat",
     "switchTo": "Ganti ke Bahasa Inggris"
   },
   "hero": {
@@ -55,5 +57,24 @@
       }
     }
   },
-  "contact": { "title": "Kontak", "text": "Terbuka untuk peluang kerja dan kolaborasi proyek." }
+  "contact": {
+    "title": "Kontak",
+    "text": "Terbuka untuk peluang kerja dan kolaborasi proyek."
+  },
+  "timeline": {
+    "title": "Pengalaman & Pendidikan",
+    "types": {
+      "work": "Pekerjaan",
+      "education": "Pendidikan"
+    }
+  },
+  "certificate": {
+    "title": "Sertifikat",
+    "view" : "Lihat Kredensial",
+    "items" : {
+      "cert-1" : {
+        "name" : "Belajar Dasar Data Science"
+      }
+    }
+  }
 }

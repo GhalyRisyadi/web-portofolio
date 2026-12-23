@@ -4,7 +4,10 @@
     "contact": "Contact",
     "experience": "Experience",
     "education": "Education",
-    "switchTo": "Switch to Indonesian" },
+    "timeline": "Timeline",
+    "certificate": "Certificates",
+    "switchTo": "Switch to Indonesian"
+  },
   "hero": {
     "greeting": "Hi, I'm",
     "role": "IoT Systems & Information Security Developer",
@@ -30,7 +33,9 @@
       }
     }
   },
-  "common": { "present" : "Present" },
+  "common": {
+    "present" : "Present"
+  },
   "experience" : {
     "title" : "Experience",
     "items" : {
@@ -54,5 +59,24 @@
       }
     }
   },
-  "contact": { "title": "Contact", "text": "Open to job opportunities and project collaboration." }
+  "contact": {
+    "title": "Contact",
+    "text": "Open to job opportunities and project collaboration."
+  },
+  "timeline": {
+    "title": "Experience & Education",
+    "types": {
+      "work": "Work",
+      "education": "Education"
+    }
+  },
+  "certificate": {
+    "title": "Certificates",
+    "view" : "View Credentials",
+    "items" : {
+      "cert-1" : {
+        "name" : "Belajar Dasar Data Science"
+      }
+    }
+  }
 }

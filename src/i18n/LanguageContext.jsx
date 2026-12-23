@@ -32,11 +32,12 @@ export function LanguageProvider({ children }) {
       }
       return found ?? key;
     };
+    const tIn = (code, key) => resolve(dictionaries[code], key) ?? key;
     const toggleLanguage = () => {
       setLang((l) => (l === 'id' ? 'en' : 'id'));
       setSwitchCount((c) => c + 1);
     };
-    return { lang, t, toggleLanguage, switchCount };
+    return { lang, t, tIn,toggleLanguage, switchCount };
   }, [lang, switchCount]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
