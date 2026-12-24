@@ -34,7 +34,8 @@
     }
   },
   "common": {
-    "present" : "Present"
+    "present" : "Present",
+    "backToTop": "Back to top"
   },
   "experience" : {
     "title" : "Experience",

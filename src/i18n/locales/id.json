@@ -33,7 +33,10 @@
       }
     }
   },
-  "common": { "present" : "Sekarang" },
+  "common": {
+    "present" : "Sekarang",
+    "backToTop": "Kembali ke atas"
+  },
   "experience" : {
     "title" : "Pengalaman",
     "items" : {

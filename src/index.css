@@ -66,11 +66,35 @@ html {
     .navbar .lang-btn { background: #151b23; }
 }
 .navbar .nav-panel {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--nav-gap);
     padding: 0 3.75rem;     /* width of nav panel*/
 }
+.navbar .nav-panel::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: var(--nav-glow-left, 0px);
+    width: var(--nav-glow-width, 0px);
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, .2) 12%,
+        #fff 32%,
+        #fff 68%,
+        rgba(255, 255, 255, .2) 88%,
+        transparent 100%
+    );
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, .45));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease-in-out, left .2s ease, width .2s ease;
+}
+.navbar .nav-panel[data-glow-visible='true']::after { opacity: 1; }
 .navbar .lang-btn {
     padding: 0;
     width: calc(var(--nav-h) * 1.25);   /* lebar tetap, muat 'EN' maupun 'ID' */
@@ -100,7 +124,13 @@ html {
     overflow: hidden;
 }
 /* Garis bawah hanya selebar teks yang tampil */
-.navbar .nav-text { position: relative; padding: 4px 0; }
+.navbar .nav-text {
+    position: relative;
+    display: inline-block;
+    padding: 4px 0;
+    transform-origin: center;
+    transition: transform .2s ease;
+}
 .navbar .nav-text::after {
     content: '';
     position: absolute;
@@ -129,14 +159,23 @@ html {
         transform: scaleX(1);
         transform-origin: left;
     }
+    .navbar a:hover .nav-text { transform: scale(1.05); }
     .navbar .lang-btn:hover { border-color: #7f011f; }
 }
+.navbar a[aria-current='location'] .nav-text::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+.navbar a[aria-current='location'] .nav-text { transform: scale(1.05); }
 .navbar a:focus-visible .nav-text::after {
     transform: scaleX(1);
     transform-origin: left;
 }
+.navbar a:focus-visible .nav-text { transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) {
     .navbar .nav-text::after,
+    .navbar .nav-text,
+    .navbar .nav-panel::after,
     .navbar .lang-btn { transition: none; }
 }
 @media (max-width: 600px) {
@@ -211,6 +250,23 @@ html {
     width: auto;
     user-select: none;
     pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .hero-photo {
+        transform: perspective(700px)
+            translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0)
+            rotateX(var(--magnet-rotate-x, 0deg))
+            rotateY(var(--magnet-rotate-y, 0deg));
+        transform-origin: center bottom;
+        transition: transform .12s ease-out;
+        will-change: transform;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-photo {
+        transform: none;
+        transition: none;
+    }
 }
 @media (max-width: 600px) {
     .hero-stage { --photo-h: min(60vh, 110vw); }
@@ -296,6 +352,27 @@ html {
 }
 
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+
+#projects [data-scroll-reveal],
+#certificate [data-scroll-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+#projects [data-scroll-reveal][data-revealed='true'],
+#certificate [data-scroll-reveal][data-revealed='true'] {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    #projects [data-scroll-reveal],
+    #certificate [data-scroll-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
 
 .card {
     padding: 1.25rem; border: 1px solid #222b36;
@@ -426,6 +503,84 @@ html {
     gap: 1rem;
 }
 
+.back-to-top {
+    position: fixed;
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #2b3542;
+    border-radius: 50%;
+    background: rgba(21, 27, 35, .82);
+    color: #f5ebd0;
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(.5rem);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.back-to-top[data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+}
+.back-to-top[data-full='true'] { animation: back-to-top-pop .42s cubic-bezier(.2, .7, .2, 1); }
+@keyframes back-to-top-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.14); }
+    75% { transform: scale(.96); }
+    100% { transform: scale(1); }
+}
+.back-to-top:hover { border-color: var(--accent); }
+.back-to-top:focus-visible { outline: 2px solid #f5ebd0; outline-offset: 3px; }
+.back-to-top__ring,
+.back-to-top__arrow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.back-to-top__ring { inset: 0; overflow: visible; }
+.back-to-top__track,
+.back-to-top__progress {
+    fill: none;
+    stroke-width: 2.5;
+}
+.back-to-top__track { stroke: #2b3542; }
+.back-to-top__progress {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+.back-to-top__arrow {
+    top: 50%;
+    left: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translate(-50%, -50%);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top[data-visible='true'] {
+        transition: none;
+    }
+    .back-to-top[data-full='true'] { animation: none; }
+}
+
 @media (max-width: 600px) {
     main { padding: 0 1rem 2.5rem; }
 }
@@ -484,7 +639,9 @@ html {
 
 /* ===== Hero muncul halus setelah layar loading ===== */
 html:not(.is-loaded) .hero-stage { opacity: 0; }
-html.is-loaded .hero-stage { animation: hero-in 1s cubic-bezier(.2, .7, .2, 1) backwards; }
+html.is-loaded .hero-stage {
+    animation: hero-in 1s cubic-bezier(.2, .7, .2, 1) backwards;
+}
 @keyframes hero-in {
     from { opacity: 0; transform: translateY(2rem); }
     to   { opacity: 1; transform: none; }

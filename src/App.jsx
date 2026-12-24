@@ -4,6 +4,7 @@ import TimelineSection from './components/TimelineSection';
 import Projects from './components/Projects';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
+import BackToTop from './components/BackToTop';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Certificates />
         <Contact />
       </main>
+      <BackToTop />
     </>
   );
 }
