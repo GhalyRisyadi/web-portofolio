@@ -4,9 +4,74 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Ghaly Risyadi | Portofolio</title>
+
+    <!-- Mulai mengunduh foto hero lebih awal, tanpa menunggu JavaScript selesai -->
+    <link rel="preload" as="image" href="/src/assets/images/hero3.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Kerangka loading. CSS-nya sengaja ditulis di sini agar tampil sebelum file lain selesai diunduh -->
+    <style>
+      html { background: #0b0d12; }
+      #boot {
+        --u: min(1vw, 1.97vh);
+        --photo-h: calc(var(--u) * 46);
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        overflow: hidden;
+        background: #0b0d12;
+        transition: opacity .6s ease, visibility .6s;
+      }
+      #boot.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      #boot > *, #boot .photo > * { position: absolute; }
+      #boot .sk {
+        background: linear-gradient(90deg, #131922 0%, #1f2833 50%, #131922 100%);
+        background-size: 200% 100%;
+        animation: boot-shimmer 1.5s ease-in-out infinite;
+      }
+      @keyframes boot-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+      /* Kapsul menu dan tombol bahasa */
+      #boot .pill   { top: 2.25rem; left: 50%; width: min(640px, 86vw); height: 56px; border-radius: 999px; transform: translateX(-50%); }
+      #boot .circle { top: 2.25rem; right: 5.2%; width: 70px; height: 56px; border-radius: 999px; }
+
+      /* Dua baris nama */
+      #boot .bar   { left: 50%; transform: translateX(-50%); height: calc(var(--u) * 10.3); border-radius: calc(var(--u) * 1.6); }
+      #boot .bar-1 { width: calc(var(--u) * 49); top: calc(100vh - var(--photo-h) + var(--u) * 8.9);  top: calc(100dvh - var(--photo-h) + var(--u) * 8.9); }
+      #boot .bar-2 { width: calc(var(--u) * 58); top: calc(100vh - var(--photo-h) + var(--u) * 21);   top: calc(100dvh - var(--photo-h) + var(--u) * 21); }
+
+      /* Siluet foto: kepala dan badan */
+      #boot .photo { left: 50%; bottom: 0; width: calc(var(--photo-h) * .46); height: calc(var(--photo-h) * .92); transform: translateX(-50%); }
+      #boot .head  { left: 50%; top: 0; width: 34%; aspect-ratio: 4 / 5; border-radius: 50%; transform: translateX(-50%); }
+      #boot .body  { left: 0; right: 0; bottom: 0; height: 74%; border-radius: 42% 42% 0 0 / 20% 20% 0 0; }
+
+      @media (max-width: 600px) {
+        #boot { --u: 1vw; --photo-h: min(60vh, 110vw); }
+        #boot .circle { display: none; }
+        #boot .pill   { width: 86vw; }
+        #boot .bar-1  { top: 8.5rem; }
+        #boot .bar-2  { top: calc(8.5rem + var(--u) * 12.07); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot { transition-duration: .01s; }
+        #boot .sk { animation: none; }
+      }
+    </style>
+    <noscript><style>#boot { display: none; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
+
+    <div id="boot" aria-hidden="true">
+      <span class="sk pill"></span>
+      <span class="sk circle"></span>
+      <span class="sk bar bar-1"></span>
+      <span class="sk bar bar-2"></span>
+      <div class="photo">
+        <span class="sk head"></span>
+        <span class="sk body"></span>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
