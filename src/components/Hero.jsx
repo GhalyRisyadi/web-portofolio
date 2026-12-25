@@ -7,27 +7,23 @@ export default function Hero() {
   function handlePointerMove(event) {
     if (event.pointerType === 'touch') return;
 
-    const stage = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - stage.left) / stage.width) * 2 - 1;
-    const y = ((event.clientY - stage.top) / stage.height) * 2 - 1;
-    const photo = photoRef.current;
-
-    if (!photo) return;
-
-    photo.style.setProperty('--magnet-x', `${x * 12}px`);     // efek jangakuan magnetic
-    photo.style.setProperty('--magnet-y', `${y * 12}px`);     // efek jangakuan magnetic
-    photo.style.setProperty('--magnet-rotate-x', `${y * 0}deg`);    // efek kemiringan foto
-    photo.style.setProperty('--magnet-rotate-y', `${x * 0}deg`);    // efek kemiringan foto
+    const stage = event.currentTarget;
+    const rect = stage.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+  
+    stage.style.setProperty('--magnet-x', `${x * 12}px`);         // efek jangkauan magnetic
+    stage.style.setProperty('--magnet-y', `${y * 12}px`);         // efek jangkauan magnetic
+    stage.style.setProperty('--magnet-rotate-x', `${y * 0}deg`);  // efek kemiringan foto
+    stage.style.setProperty('--magnet-rotate-y', `${x * 0}deg`);  // efek kemiringan foto
   }
 
-  function resetPhoto() {
-    const photo = photoRef.current;
-    if (!photo) return;
-
-    photo.style.removeProperty('--magnet-x');
-    photo.style.removeProperty('--magnet-y');
-    photo.style.removeProperty('--magnet-rotate-x');
-    photo.style.removeProperty('--magnet-rotate-y');
+  function resetPhoto(event) {
+    const stage = event.currentTarget;
+    stage.style.removeProperty('--magnet-x');
+    stage.style.removeProperty('--magnet-y');
+    stage.style.removeProperty('--magnet-rotate-x');
+    stage.style.removeProperty('--magnet-rotate-y');
   }
 
   return (

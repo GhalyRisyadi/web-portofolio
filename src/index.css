@@ -275,6 +275,15 @@ html {
     .hero { justify-content: flex-end; padding-bottom: 0; }
 }
 
+/* Garis tepi huruf ikut bergeser bersama foto */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-name--outline {
+        -webkit-mask: var(--photo) calc(50% + var(--magnet-x, 0px)) calc(100% + var(--magnet-y, 0px)) / auto var(--photo-h) no-repeat;
+        mask: var(--photo) calc(50% + var(--magnet-x, 0px)) calc(100% + var(--magnet-y, 0px)) / auto var(--photo-h) no-repeat;
+        transition: -webkit-mask-position .12s ease-out, mask-position .12s ease-out;
+    }
+}
+
 /* ===== Background hero ===== */
 .hero-bg {
     --glow-w: 36%;     /* lebar cahaya merah utama */

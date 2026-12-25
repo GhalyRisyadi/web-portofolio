@@ -76,7 +76,22 @@
     "view" : "View Credentials",
     "items" : {
       "cert-1" : {
-        "name" : "Belajar Dasar Data Science"
+        "name" : "Basics of Data Science"
+      },
+      "cert-2" : {
+        "name" : "Basics of Structured Query Language (SQL)"
+      },
+      "cert-3" : {
+        "name" : "Getting Started with Python Programming"
+      },
+      "cert-4" : {
+        "name" : "Introduction to C++"
+      },
+      "cert-5" : {
+        "name" : "Computer Network"
+      },
+      "cert-6" : {
+        "name" : "Getting Started with C Programming"
       }
     }
   }

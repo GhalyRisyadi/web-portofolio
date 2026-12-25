@@ -77,6 +77,21 @@
     "items" : {
       "cert-1" : {
         "name" : "Belajar Dasar Data Science"
+      },
+      "cert-2" : {
+        "name" : "Belajar Dasar Structured Query Language (SQL)"
+      },
+      "cert-3" : {
+        "name" : "Memulai Pemrograman dengan Python"
+      },
+      "cert-4" : {
+        "name" : "Pengantar C++"
+      },
+      "cert-5" : {
+        "name" : "Jaringan Komputer"
+      },
+      "cert-6" : {
+        "name" : "Memulai Pemrograman dengan C"
       }
     }
   }
