@@ -6,7 +6,10 @@
     "education": "Education",
     "timeline": "Timeline",
     "certificate": "Certificates",
-    "switchTo": "Switch to Indonesian"
+    "switchTo": "Switch to Indonesian",
+    "menu": "Menu",
+    "openMenu": "Open Menu",
+    "closeMenu": "Close Menu"
   },
   "hero": {
     "greeting": "Hi, I'm",

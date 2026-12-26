@@ -32,6 +32,8 @@
       /* Kapsul menu dan tombol bahasa */
       #boot .pill   { top: 2.25rem; left: 50%; width: min(640px, 86vw); height: 56px; border-radius: 999px; transform: translateX(-50%); }
       #boot .circle { top: 2.25rem; right: 5.2%; width: 70px; height: 56px; border-radius: 999px; }
+      /* Tombol hamburger (hanya tampil di HP) */
+      #boot .fab { display: none; right: calc(1.25rem + env(safe-area-inset-right, 0px)); bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)); width: 3.5rem; height: 3.5rem; border-radius: 50%; }
 
       /* Dua baris nama */
       #boot .bar   { left: 50%; transform: translateX(-50%); height: calc(var(--u) * 10.3); border-radius: calc(var(--u) * 1.6); }
@@ -45,8 +47,8 @@
 
       @media (max-width: 600px) {
         #boot { --u: 1vw; --photo-h: min(60vh, 110vw); }
-        #boot .circle { display: none; }
-        #boot .pill   { width: 86vw; }
+        #boot .pill, #boot .circle { display: none; }
+        #boot .fab { display: block; } 
         #boot .bar-1  { top: 8.5rem; }
         #boot .bar-2  { top: calc(8.5rem + var(--u) * 12.07); }
       }
@@ -63,6 +65,7 @@
     <div id="boot" aria-hidden="true">
       <span class="sk pill"></span>
       <span class="sk circle"></span>
+      <span class="sk fab"></span>
       <span class="sk bar bar-1"></span>
       <span class="sk bar bar-2"></span>
       <div class="photo">

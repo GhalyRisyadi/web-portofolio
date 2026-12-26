@@ -6,7 +6,10 @@
     "education": "Pendidikan",
     "timeline": "Riwayat",
     "certificate": "Sertifikat",
-    "switchTo": "Ganti ke Bahasa Inggris"
+    "switchTo": "Ganti ke Bahasa Inggris",
+    "menu":"Menu",
+    "openMenu":"Buka Menu",
+    "closeMenu":"Tutup Menu"
   },
   "hero": {
     "greeting": "Halo, saya",

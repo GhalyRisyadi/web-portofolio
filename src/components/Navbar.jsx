@@ -1,13 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NAV_ITEMS } from '../data/navItems';
 import T from './T';
 
-const NAV_ITEMS = [
-  { key: 'timeline', href: '#timeline' },
-  { key: 'projects', href: '#projects' },
-  { key: 'certificate', href: '#certificate' },
-  { key: 'contact', href: '#contact' }
-];
 
 function updateActiveGlowPosition(nav) {
   const label = nav?.querySelector('a[aria-current="location"] .nav-label');
