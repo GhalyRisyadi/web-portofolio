@@ -46,11 +46,12 @@
       #boot .body  { left: 0; right: 0; bottom: 0; height: 74%; border-radius: 42% 42% 0 0 / 20% 20% 0 0; }
 
       @media (max-width: 600px) {
-        #boot { --u: 1vw; --photo-h: min(60vh, 110vw); }
+        #boot { --photo-h: min(165vw, 82svh); }
         #boot .pill, #boot .circle { display: none; }
-        #boot .fab { display: block; } 
-        #boot .bar-1  { top: 8.5rem; }
-        #boot .bar-2  { top: calc(8.5rem + var(--u) * 12.07); }
+        #boot .fab { display: block; }
+        #boot .bar    { height: 14.9vw; border-radius: 3vw; }
+        #boot .bar-1  { width: 72vw; top: calc(100svh - var(--photo-h) * .85 + 1.8vw); }
+        #boot .bar-2  { width: 86vw; top: calc(100svh - var(--photo-h) * .85 + 1.8vw + 18.45vw); }
       }
       @media (prefers-reduced-motion: reduce) {
         #boot { transition-duration: .01s; }

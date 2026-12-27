@@ -5,22 +5,25 @@
     --nav-offset: 1.5rem;
     --accent: #7f011f;
     --gutter: 5.2%;
+    --page-pad: 1.5rem;
 }
 
 * { box-sizing: border-box; }
-
 body {
     margin: 0;
     background: var(--bg);
     color: #f5ebd0;
     line-height: 1.6;
 }
-
 a { color: #58a6ff; }
-
-main { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 3rem; }
-
-section { padding: clamp(2.5rem, 8vw, 4rem) 0;}
+main { 
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 var(--page-pad) 3rem;
+}
+section {
+    padding: clamp(2.5rem, 8vw, 4rem) 0
+}
 
 html {
     touch-action: pan-x pan-y;
@@ -268,9 +271,6 @@ html {
         transition: none;
     }
 }
-@media (max-width: 600px) {
-    .hero-stage { --photo-h: min(60vh, 110vw); }
-}
 @media (min-width: 601px) {
     .hero { justify-content: flex-end; padding-bottom: 0; }
 }
@@ -281,6 +281,73 @@ html {
         -webkit-mask: var(--photo) calc(50% + var(--magnet-x, 0px)) calc(100% + var(--magnet-y, 0px)) / auto var(--photo-h) no-repeat;
         mask: var(--photo) calc(50% + var(--magnet-x, 0px)) calc(100% + var(--magnet-y, 0px)) / auto var(--photo-h) no-repeat;
         transition: -webkit-mask-position .12s ease-out, mask-position .12s ease-out;
+    }
+}
+
+/* ===== Hero di HP ===== */
+@media (max-width: 600px) {
+    :root {
+        --m-photo-h: min(165vw, 82svh);   /* tinggi foto di HP */
+        --page-pad: 1rem;                 /* jarak kiri-kanan isi halaman di HP */
+    }
+
+    /* Hero selebar layar (keluar dari padding main) dan setinggi satu layar; foto menempel ke dasar */
+    .hero {
+        margin-inline: calc(var(--page-pad) * -1);
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 0;
+        overflow-x: clip;
+    }
+    .hero-stage {
+        --u: 1vw;
+        --photo-h: var(--m-photo-h);
+    }
+    .hero-name {
+        margin-top: calc(var(--photo-h) * .15);   /* posisi nama terhadap foto */
+        font-size: 20.5vw;                        /* ukuran huruf nama */
+    }
+
+    /* Background mengikuti tinggi layar kecil (svh), jadi tidak bergeser
+       saat bilah alamat browser muncul atau hilang. Cahaya merah terikat ke foto. */
+    .hero-bg {
+        --photo-h: var(--m-photo-h);
+        --glow-w: 90%;
+        --glow-h: calc(var(--photo-h) * .5);
+        --glow-y: calc(100% - var(--photo-h) * .45);
+        height: 100vh;
+        height: 100svh;
+    }
+
+    /* Grid HP: hanya 3 garis tegak (tepi kiri, tengah, tepi kanan), tanpa garis datar */
+    .hero-bg::before {
+        background:
+            linear-gradient(var(--line), var(--line)) var(--gutter) 0 / 1px 100% no-repeat,
+            linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat,
+            linear-gradient(var(--line), var(--line)) calc(100% - var(--gutter)) 0 / 1px 100% no-repeat;
+    }
+
+    /* Kabut hitam di dasar hero */
+    .hero-fog {
+        --fog-strength: .9;
+        --fog-height: 22svh;
+        --fog-tail: 2rem;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100svh + var(--fog-tail));
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(to bottom,
+            transparent calc(100svh - var(--fog-height)),
+            rgba(0, 0, 0, calc(var(--fog-strength) * .5)) calc(100svh - var(--fog-height) * .35),
+            rgba(0, 0, 0, var(--fog-strength)) 100svh,
+            transparent 100%);
     }
 }
 
@@ -304,7 +371,7 @@ html {
         /* vinyet: tepi layar lebih gelap */
         radial-gradient(ellipse 75% 70% at 50% 48%, transparent 40%, rgba(0, 0, 0, .55) 100%),
         /* cahaya merah utama di belakang foto */
-        radial-gradient(ellipse var(--glow-w) var(--glow-h) at 50% 58%,
+        radial-gradient(ellipse var(--glow-w) var(--glow-h) at 50% var(--glow-y, 58%),
             rgba(255, 45, 75, var(--glow-power)) 0%,
             rgba(255, 45, 75, calc(var(--glow-power) * .36)) 45%,
             transparent 75%),
@@ -354,10 +421,6 @@ html {
             rgba(0, 0, 0, var(--fog-strength)) 100dvh,
             transparent 100%);
     }
-}
-
-@media (max-width: 600px) {
-    .hero-bg { --glow-w: 75%; --glow-h: 34%; }
 }
 
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
@@ -591,7 +654,7 @@ html {
 }
 
 @media (max-width: 600px) {
-    main { padding: 0 1rem 2.5rem; }
+    main { padding: 0 var(--page-pad) 2.5rem; }
 }
 
 @media (max-width: 600px) {
