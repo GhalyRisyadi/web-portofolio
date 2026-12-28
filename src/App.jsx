@@ -6,6 +6,8 @@ import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import BackToTop from './components/BackToTop';
 import MobileMenu from './components/MobileMenu';
+import PullToRefresh from './components/PullToRefresh';
+import MobileBottomGlass from './components/MobileBottomGlass';
 
 export default function App() {
   return (
@@ -21,6 +23,8 @@ export default function App() {
         <Contact />
       </main>
       <BackToTop />
+      <PullToRefresh />
+      <MobileBottomGlass />
     </>
   );
 }

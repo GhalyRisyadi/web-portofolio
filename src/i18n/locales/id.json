@@ -38,7 +38,8 @@
   },
   "common": {
     "present" : "Sekarang",
-    "backToTop": "Kembali ke atas"
+    "backToTop": "Kembali ke atas",
+    "refreshing": "Memuat ulang halaman"
   },
   "experience" : {
     "title" : "Pengalaman",
