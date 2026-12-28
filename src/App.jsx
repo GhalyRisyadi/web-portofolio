@@ -11,7 +11,6 @@ export default function App() {
   return (
     <>
       <div className="hero-bg" aria-hidden="true" />
-      <div className="hero-fog" aria-hidden="true" />
       <Navbar />
       <MobileMenu />
       <main>
