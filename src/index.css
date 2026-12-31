@@ -872,37 +872,55 @@ main > section:not(.hero) {
 
 /* ----- Hero di HP ----- */
 @media (max-width: 600px) {
-    :root {
-        --m-photo-h: min(120vw, 64svh);   /* tinggi foto di HP */
-        --page-pad: 1rem;                 /* jarak kiri-kanan isi halaman di HP */
-    }
+    :root { --page-pad: 1rem; }   /* jarak kiri-kanan isi halaman di HP */
 
-    /* Hero setinggi satu layar; foto menempel ke dasar */
+    /* Hero setinggi satu layar; nama di kiri atas, sejajar garis grid kiri */
     .hero {
         min-height: 100vh;
         min-height: 100svh;
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
-        padding: 0;
+        justify-content: flex-start;
+        padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) var(--gutter) 0;
         overflow-x: clip;
     }
-    .hero-stage {
-        --u: 1vw;
-        --photo-h: var(--m-photo-h);
+    .hero-stage { min-height: 0; }
+
+    /* Nama versi teks (cadangan kalau JavaScript gagal atau animasi dimatikan) */
+    .hero-name--fill {
+        font-family: 'Anton SC', 'Inter Hero', system-ui, sans-serif;
+        font-weight: 400;
+        font-size: 32vw;
+        line-height: .98;
+        letter-spacing: 0;
+        align-items: flex-start;
+        text-align: left;
+        margin: 0;
     }
-    .hero-name {
-        margin-top: calc(var(--photo-h) * .15);   /* posisi nama terhadap foto */
-        font-size: 20.5vw;                        /* ukuran huruf nama */
+    /* Setelah partikel aktif, teks disembunyikan secara visual (tetap terbaca pembaca layar) */
+    html.particles-on .hero-name--fill {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Partikel nama: canvas dibuat lebih besar dari nama supaya partikel bisa berhamburan */
+    .particle-name { position: relative; width: 100%; }
+    .particle-name canvas {
+        position: absolute;
+        display: block;
+        touch-action: pan-y;   /* geser vertikal tetap menggulir halaman */
     }
 
     /* Background mengikuti tinggi layar kecil (svh), jadi tidak bergeser
-       saat bilah alamat browser muncul atau hilang. Cahaya merah terikat ke foto. */
+       saat bilah alamat browser muncul atau hilang. Cahaya merah di belakang nama. */
     .hero-bg {
-        --photo-h: var(--m-photo-h);
-        --glow-w: 90%;
-        --glow-h: calc(var(--photo-h) * .5);
-        --glow-y: calc(100% - var(--photo-h) * .45);
+        --glow-w: 100%;
+        --glow-h: 32%;
+        --glow-y: 20%;
         height: 100vh;
         height: 100svh;
     }
